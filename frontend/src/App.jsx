@@ -4,6 +4,7 @@ import Katalog from './pages/Katalog'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import Pesanan from './pages/Pesanan'
+import Mitra from './pages/Mitra'
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/pesanan" element={<Pesanan />} />
+        <Route path="/mitra" element={<Mitra />} />
       </Routes>
     </div>
   )
