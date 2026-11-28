@@ -3,7 +3,7 @@ import api from '../api/client'
 import ItemCard from '../components/ItemCard'
 import Toast from '../components/Toast'
 
-const PAKAI_MOCK = true // ganti ke false kalau backend sudah jalan
+const PAKAI_MOCK = false // ganti ke false kalau backend sudah jalan
 
 function buatMock() {
   const nanti = (jam) => new Date(Date.now() + jam * 3600000).toISOString()
