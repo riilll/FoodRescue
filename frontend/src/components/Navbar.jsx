@@ -10,37 +10,41 @@ function Navbar() {
     navigate('/login')
   }
 
+  const link = 'text-sm font-medium text-green-50 hover:text-white transition'
+  const tombol = 'rounded-full px-4 py-1.5 text-sm font-semibold transition'
+  const tombolPutih = `${tombol} bg-white text-green-700 hover:bg-green-50`
+  const tombolOutline = `${tombol} border border-white/60 text-white hover:bg-white/10`
+
   return (
-    <nav className="bg-green-600 text-white">
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link to="/" className="text-xl font-bold">FoodRescue</Link>
-        <div className="flex items-center gap-4">
+    <nav className="sticky top-0 z-40 bg-green-600 shadow-lg shadow-green-950/30">
+      <div className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
+        <Link to="/" className="flex items-center gap-2 text-xl font-extrabold text-white">
+          <span className="text-2xl">🥐</span> FoodRescue
+        </Link>
+        <div className="flex items-center gap-5">
           {!user && (
             <>
-              <Link to="/">Katalog</Link>
-              <Link to="/login">Login</Link>
-              <Link to="/register">Daftar</Link>
+              <Link to="/" className={link}>Katalog</Link>
+              <Link to="/login" className={link}>Login</Link>
+              <Link to="/register" className={tombolPutih}>Daftar</Link>
             </>
           )}
           {user?.role === 'mahasiswa' && (
             <>
-              <Link to="/">Katalog</Link>
-              <Link to="/pesanan">Pesanan Saya</Link>
-              <span className="text-sm">
-                {user.nama} · Rp {Number(user.saldo || 0).toLocaleString('id-ID')}
+              <Link to="/" className={link}>Katalog</Link>
+              <Link to="/pesanan" className={link}>Pesanan Saya</Link>
+              <span className="rounded-full bg-green-800/60 text-white text-sm font-semibold px-3 py-1">
+                💰 Rp {Number(user.saldo || 0).toLocaleString('id-ID')}
               </span>
-              <button onClick={handleLogout} className="bg-white text-green-700 rounded-lg px-3 py-1 font-semibold">
-                Logout
-              </button>
+              <span className="text-sm text-green-100 hidden sm:inline">{user.nama}</span>
+              <button onClick={handleLogout} className={tombolOutline}>Logout</button>
             </>
           )}
           {user?.role === 'mitra' && (
             <>
-              <Link to="/mitra">Dashboard Mitra</Link>
-              <span className="text-sm">{user.nama}</span>
-              <button onClick={handleLogout} className="bg-white text-green-700 rounded-lg px-3 py-1 font-semibold">
-                Logout
-              </button>
+              <Link to="/mitra" className={link}>Dashboard Mitra</Link>
+              <span className="text-sm text-green-100">{user.nama}</span>
+              <button onClick={handleLogout} className={tombolOutline}>Logout</button>
             </>
           )}
         </div>

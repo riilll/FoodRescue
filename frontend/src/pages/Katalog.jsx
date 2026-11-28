@@ -49,7 +49,12 @@ function Katalog() {
 
   return (
     <div className="max-w-6xl mx-auto p-6">
-      <h1 className="text-2xl font-bold mb-4">Katalog Flash Sale</h1>
+<div className="rounded-3xl bg-gradient-to-r from-green-600 to-emerald-500 text-white p-8 mb-8 shadow-lg">
+  <h1 className="text-3xl font-extrabold">Selamatkan makanan, hemat uangmu 🌱</h1>
+  <p className="mt-2 text-green-50">
+    Sisa makanan layak konsumsi dari kafe dan restoran sekitar kampus, diskon besar, stok terbatas. Siapa cepat dia dapat!
+  </p>
+</div>
       {loading && <p>Memuat...</p>}
       {error && <p className="text-red-600">{error}</p>}
       {!loading && !error && items.length === 0 && (

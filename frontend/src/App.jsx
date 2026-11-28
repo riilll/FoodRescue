@@ -9,7 +9,7 @@ import Mitra from './pages/Mitra'
 
 function App() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gradient-to-b from-green-50 to-white">
       <Navbar />
       <Routes>
         <Route path="/" element={<Katalog />} />
