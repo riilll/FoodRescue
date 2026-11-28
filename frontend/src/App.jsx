@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar'
+import ProtectedRoute from './components/ProtectedRoute'
 import Katalog from './pages/Katalog'
 import Login from './pages/Login'
 import Register from './pages/Register'
@@ -14,8 +15,14 @@ function App() {
         <Route path="/" element={<Katalog />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/pesanan" element={<Pesanan />} />
-        <Route path="/mitra" element={<Mitra />} />
+        <Route
+          path="/pesanan"
+          element={<ProtectedRoute role="mahasiswa"><Pesanan /></ProtectedRoute>}
+        />
+        <Route
+          path="/mitra"
+          element={<ProtectedRoute role="mitra"><Mitra /></ProtectedRoute>}
+        />
       </Routes>
     </div>
   )
