@@ -3,6 +3,7 @@ import Navbar from './components/Navbar'
 import Katalog from './pages/Katalog'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import Pesanan from './pages/Pesanan'
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
         <Route path="/" element={<Katalog />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/pesanan" element={<Pesanan />} />
       </Routes>
     </div>
   )

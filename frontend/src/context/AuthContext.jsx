@@ -1,4 +1,5 @@
 import { createContext, useContext, useState } from 'react'
+import api from '../api/client'
 
 const AuthContext = createContext(null)
 
@@ -25,8 +26,19 @@ export function AuthProvider({ children }) {
     setUser(null)
   }
 
+  async function refreshUser() {
+    try {
+      const res = await api.get('/auth/me')
+      const baru = { ...user, ...res.data.data }
+      localStorage.setItem('user', JSON.stringify(baru))
+      setUser(baru)
+    } catch {
+      // abaikan, saldo lama tetap tampil
+    }
+  }
+
   return (
-    <AuthContext.Provider value={{ user, simpanLogin, logout }}>
+    <AuthContext.Provider value={{ user, simpanLogin, logout, refreshUser }}>
       {children}
     </AuthContext.Provider>
   )
