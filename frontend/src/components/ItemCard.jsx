@@ -38,7 +38,7 @@ function ItemCard({ item, onNotif, onSelesai }) {
   const tipis = item.stok_tersedia <= 2
 
   return (
-    <div className="group bg-white rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition overflow-hidden border border-gray-100">
+    <div className="group bg-white rounded-2xl shadow-md shadow-emerald-900/10 hover:shadow-xl hover:shadow-emerald-900/20 hover:-translate-y-1 transition overflow-hidden border border-emerald-100">
       <div className="relative h-28 bg-gradient-to-br from-green-400 to-emerald-600 flex items-center justify-center text-5xl">
         🍞
         <span className={`absolute top-3 right-3 text-xs font-bold rounded-full px-3 py-1 ${tipis ? 'bg-red-500 text-white animate-pulse' : 'bg-white text-green-700'}`}>
