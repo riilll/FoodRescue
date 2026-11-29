@@ -91,6 +91,13 @@ Pastikan perangkat lunak berikut sudah terpasang sebelum menjalankan proyek seca
 - **Node.js** versi `v20+` (disarankan versi LTS) beserta `npm`
 - **Git**
 
+### Clone Repositori
+
+```bash
+git clone https://github.com/riilll/FoodRescue
+cd FoodRescue
+```
+
 ## Database — Fahril
 
 FoodRescue menggunakan Oracle Database XE. Setiap sesi flash sale menyimpan harga, waktu penjualan, dan stok yang bisa dipesan. Saat dua mahasiswa memesan produk yang sama, prosedur reservasi mengunci baris sesi dengan `SELECT ... FOR UPDATE`, lalu memeriksa waktu dan stok setelah mendapat kunci.
@@ -173,7 +180,15 @@ backend/
 2. Salin `.env.example` menjadi `.env`:
    ```bash
    cp .env.example .env
+   Contoh isi `backend/.env.example`:
+   ```env
+   PORT=5000
+   DB_USER=username_oracle_anda
+   DB_PASSWORD=password_oracle_anda
+   DB_CONNECT_STRING=localhost:1521/XEPDB1
+   JWT_SECRET=ganti_dengan_secret_key_acak
    ```
+
 3. Sesuaikan nilai variabel di dalam `backend/.env` sesuai konfigurasi Oracle lokal Anda:
 
    | Variabel | Keterangan |
@@ -240,6 +255,8 @@ Antarmuka web FoodRescue untuk dua peran: **mahasiswa** (pembeli) dan **mitra re
 ![Dashboard Mitra](docs/screenshots/dashboard-mitra.png)
 ![Profil-Mahasiswa](docs/screenshots/profil-mhs.png)
 ![Profil-Mitra](docs/screenshots/profil-mitra.png)
+![Bukti health check](docs/screenshots/API-health.png)
+![Bukti flash dale tercatat](docs/screenshots/API-flash-dale.png)
 
 ### Fitur Frontend
 - Katalog flash sale dengan countdown dan sisa stok (polling tiap 5 detik)
@@ -260,3 +277,24 @@ React (Vite), Tailwind CSS, React Router, Axios.
 
 Buka http://localhost:5173 (backend harus berjalan di port 5000).
 
+## Tantangan, Pembelajaran, & Roadmap
+
+### Tantangan & Solusi
+1. **Pencegahan Race Condition pada Rebutan Stok Terbatas:** Permintaan paralel berisiko membaca stok yang sama sebelum berkurang. Diatasi dengan *pessimistic locking* (`SELECT ... FOR UPDATE`) di dalam `sp_buat_pesanan`, pemeriksaan waktu & stok setelah kunci diperoleh, serta kontrol `autoCommit: false` + `COMMIT`/`ROLLBACK` pada koneksi Oracle di backend.
+2. **Penyelarasan Kontrak API & Urutan Middleware:** Penyesuaian pesan error bisnis Oracle (`ORA-20001`–`ORA-20014`) ke HTTP status semantik (`400`, `403`, `404`, `409`), penempatan rute `/api/health` sebelum `notFoundHandler`, serta penambahan header `Cache-Control: no-store` agar pemeriksaan status selalu mengembalikan `200 OK` (bukan `304 Not Modified`).
+3. **Optimasi Query Riwayat Pesanan:** Pada data uji 1.000 baris `Transaksi_Pesanan`, pencarian 10 pesanan terbaru memicu *full table scan*. Setelah membuat composite index `idx_pesanan_riwayat` yang selaras dengan query `GET /api/orders/me`, rencana eksekusi berubah menjadi *index range scan* dengan *cost* lebih rendah.
+
+### Roadmap / Fitur Mendatang
+- Integrasi *payment gateway* nyata (QRIS/e-wallet) menggantikan simulasi saldo internal.
+- Notifikasi *real-time* (WebSocket / Server-Sent Events) untuk menggantikan *polling* 5 detik.
+- Fitur unggah foto makanan untuk setiap produk dan filter lokasi restoran berdasarkan jarak kampus.
+- Sistem ulasan/rating mitra restoran dan verifikasi admin untuk pendaftar mitra baru.
+
+---
+
+## Penggunaan AI
+
+Selama pengembangan proyek ini, kelompok memanfaatkan **AI chatbot** (Gemini / ChatGPT versi percakapan) secara terbatas dan terverifikasi—**tanpa menggunakan IDE agent maupun CLI agent**—untuk keperluan berikut:
+- Diskusi konsep arsitektur autentikasi 1 jalur (JWT + otorisasi peran) dan alur transaksi manual `node-oracledb`.
+- Bantuan *debugging* pesan error (seperti penamaan file *case-sensitive*, urutan middleware Express, dan status cache `304`).
+- Referensi contoh struktur kode controller, dokumentasi endpoint (`API_DOCS.md`), serta perapian tata bahasa README.
