@@ -238,9 +238,8 @@ Antarmuka web FoodRescue untuk dua peran: **mahasiswa** (pembeli) dan **mitra re
 ![Login](docs/screenshots/Login.png)
 ![Pesanan Saya](docs/screenshots/pesanan.png)
 ![Dashboard Mitra](docs/screenshots/dashboard-mitra.png)
-![Profil Mahasiswa](docs/screenshots/profil-mhs.png)
-![Profil Mitra](docs/screenshots/profil-mitra.png)
-![Bukti health check](docs/screenshots/API-health.png)
+![Profil-Mahasiswa](docs/screenshots/profil-mhs.png)
+![Profil-Mitra](docs/screenshots/profil-mitra.png)
 
 ### Fitur Frontend
 - Katalog flash sale dengan countdown dan sisa stok (polling tiap 5 detik)
