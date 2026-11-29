@@ -68,3 +68,37 @@ Jalankan masing-masing seed sekali per schema. Akun seed memakai penanda `DEMO_T
 | Bayar pesanan | Panggil `sp_bayar_pesanan(p_id_pembeli IN, p_id_pesanan IN)`. Oracle menghitung tagihan dari jumlah porsi dan harga saat reservasi. |
 
 Ambil ID pembeli dari JWT yang sudah diverifikasi. Kirim parameter melalui bind variable. Untuk reservasi dan pembayaran, gunakan satu koneksi dengan `autoCommit: false`, lakukan `commit()` setelah berhasil atau `rollback()` saat terjadi error, lalu kembalikan koneksi ke pool.
+
+## Frontend
+
+Antarmuka web FoodRescue untuk dua peran: **mahasiswa** (pembeli) dan **mitra restoran** (mengelola stok dan flash sale).
+
+### Tangkapan Layar
+![Katalog](docs/screenshots/katalog.png)
+![Login](docs/screenshots/login.png)
+![Pesanan Saya](docs/screenshots/pesanan.png)
+![Dashboard Mitra](docs/screenshots/mitra.png)
+![Profil Mahasiswa](docs/screenshots/profil-mahasiswa.png)
+![Profil Mitra](docs/screenshots/profil-mitra.png)
+![Bukti health check](docs/screenshots/health-200.png)
+![Penanganan error stok habis](docs/screenshots/error-stok.png)
+
+### Fitur Frontend
+- Katalog flash sale dengan countdown dan sisa stok (polling tiap 5 detik)
+- Register dan login satu jalur (JWT), dialihkan sesuai peran
+- Beli, isi saldo, dan bayar dalam batas 10 menit
+- Dashboard mitra: tambah produk dan sesi flash sale, lihat pesanan masuk
+- Halaman profil dan proteksi rute berdasarkan peran
+- Pesan error ramah (stok habis, saldo kurang, batas bayar lewat)
+
+### Tech Stack Frontend
+React (Vite), Tailwind CSS, React Router, Axios.
+
+### Menjalankan Frontend
+    cd frontend
+    npm install
+    cp .env.example .env
+    npm run dev
+
+Buka http://localhost:5173 (backend harus berjalan di port 5000).
+
