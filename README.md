@@ -69,19 +69,18 @@ Jalankan masing-masing seed sekali per schema. Akun seed memakai penanda `DEMO_T
 
 Ambil ID pembeli dari JWT yang sudah diverifikasi. Kirim parameter melalui bind variable. Untuk reservasi dan pembayaran, gunakan satu koneksi dengan `autoCommit: false`, lakukan `commit()` setelah berhasil atau `rollback()` saat terjadi error, lalu kembalikan koneksi ke pool.
 
-## Frontend
+## Frontend — Habib
 
 Antarmuka web FoodRescue untuk dua peran: **mahasiswa** (pembeli) dan **mitra restoran** (mengelola stok dan flash sale).
 
 ### Tangkapan Layar
-![Katalog](docs/screenshots/katalog.png)
-![Login](docs/screenshots/login.png)
+![Katalog](docs/screenshots/Katalog.png)
+![Login](docs/screenshots/Login.png)
 ![Pesanan Saya](docs/screenshots/pesanan.png)
-![Dashboard Mitra](docs/screenshots/mitra.png)
-![Profil Mahasiswa](docs/screenshots/profil-mahasiswa.png)
-![Profil Mitra](docs/screenshots/profil-mitra.png)
-![Bukti health check](docs/screenshots/health-200.png)
-![Penanganan error stok habis](docs/screenshots/error-stok.png)
+![Dashboard Mitra](docs/screenshots/dashboard_mitra.png)
+![Profil Mahasiswa](docs/screenshots/profil_mhs.png)
+![Profil Mitra](docs/screenshots/profil_mitra.png)
+![Bukti health check](docs/screenshots/API_health.png)
 
 ### Fitur Frontend
 - Katalog flash sale dengan countdown dan sisa stok (polling tiap 5 detik)
