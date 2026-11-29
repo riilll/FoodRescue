@@ -1,3 +1,4 @@
+import logo from '../assets/logo.png'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
@@ -18,8 +19,8 @@ function Navbar() {
   return (
     <nav className="sticky top-0 z-40 bg-green-600 shadow-lg shadow-green-950/30">
       <div className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 text-xl font-extrabold text-white">
-          <span className="text-2xl">🥐</span> FoodRescue
+        <Link to={user?.role === 'mitra' ? '/mitra' : '/'} className="flex items-center">
+           <img src={logo} alt="FoodRescue" className="h-12 w-auto drop-shadow-md" />
         </Link>
         <div className="flex items-center gap-5">
           {!user && (
@@ -36,14 +37,14 @@ function Navbar() {
               <span className="rounded-full bg-green-800/60 text-white text-sm font-semibold px-3 py-1">
                 💰 Rp {Number(user.saldo || 0).toLocaleString('id-ID')}
               </span>
-              <span className="text-sm text-green-100 hidden sm:inline">{user.nama}</span>
+              <Link to="/profil" className="text-sm text-green-100 hover:text-white hidden sm:inline">👤 {user.nama}</Link>
               <button onClick={handleLogout} className={tombolOutline}>Logout</button>
             </>
           )}
           {user?.role === 'mitra' && (
             <>
               <Link to="/mitra" className={link}>Dashboard Mitra</Link>
-              <span className="text-sm text-green-100">{user.nama}</span>
+              <Link to="/profil" className="text-sm text-green-100 hover:text-white">👤 {user.nama}</Link>
               <button onClick={handleLogout} className={tombolOutline}>Logout</button>
             </>
           )}

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import api from '../api/client'
 import { useAuth } from '../context/AuthContext'
+import logo from '../assets/logo.png'
 
 function Login() {
   const [email, setEmail] = useState('')
@@ -28,6 +29,7 @@ function Login() {
 
   return (
     <div className="max-w-md mx-auto p-6">
+      <img src={logo} alt="FoodRescue" className="h-28 w-auto mx-auto mb-4" />
       <h1 className="text-2xl font-bold mb-4">Login</h1>
       <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow p-6 flex flex-col gap-3">
         <input

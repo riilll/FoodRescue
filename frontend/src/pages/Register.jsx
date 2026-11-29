@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import api from '../api/client'
+import logo from '../assets/logo.png'
 
 function Register() {
   const [form, setForm] = useState({
@@ -39,6 +40,7 @@ function Register() {
 
   return (
     <div className="max-w-md mx-auto p-6">
+      <img src={logo} alt="FoodRescue" className="h-28 w-auto mx-auto mb-4" />
       <h1 className="text-2xl font-bold mb-4">Daftar</h1>
       <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow p-6 flex flex-col gap-3">
         <select name="role" value={form.role} onChange={ubah} className={input}>

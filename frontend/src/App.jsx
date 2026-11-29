@@ -6,6 +6,7 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import Pesanan from './pages/Pesanan'
 import Mitra from './pages/Mitra'
+import Profil from './pages/Profil'
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
         <Route path="/" element={<Katalog />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/profil" element={<ProtectedRoute><Profil /></ProtectedRoute>} />
         <Route
           path="/pesanan"
           element={<ProtectedRoute role="mahasiswa"><Pesanan /></ProtectedRoute>}
